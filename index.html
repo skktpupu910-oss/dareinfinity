@@ -268,7 +268,13 @@
 
     /* ─── SECTION BASE ─── */
     section {
-      padding: 120px 60px;
+      padding: 60px 60px;
+    }
+
+    /* 共通 inner wrapper - PURPOSEに揃えて max-width: 800px 中央揃え */
+    .section-inner {
+      max-width: 800px;
+      margin: 0 auto;
     }
 
     .section-label {
@@ -278,7 +284,7 @@
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--yellow);
-      margin-bottom: 60px;
+      margin-bottom: 40px;
       display: flex;
       align-items: center;
       gap: 20px;
@@ -301,7 +307,7 @@
     .what-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 80px;
+      gap: 60px;
       align-items: start;
     }
 
@@ -396,7 +402,7 @@
       font-style: normal;
       line-height: 1.4;
       color: var(--white);
-      margin-bottom: 56px;
+      margin-bottom: 40px;
       letter-spacing: -0.02em;
     }
 
@@ -422,20 +428,19 @@
     }
 
     /* ─── VALUE + CULTURE ─── */
-    .value-culture {
+    .value-section {
       background: var(--black);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      padding: 0;
+      border-top: 1px solid rgba(201,201,201,0.1);
     }
 
-    .value-block, .culture-block {
-      padding: 100px 60px;
+    .culture-section {
+      background: var(--black);
+      border-top: 1px solid rgba(201,201,201,0.1);
     }
 
-    .value-block {
-      border-right: 1px solid rgba(201,201,201,0.1);
+    .value-inner, .culture-inner {
+      max-width: 800px;
+      margin: 0 auto;
     }
 
     .block-title {
@@ -444,8 +449,10 @@
       font-weight: 400;
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      color: var(--yellow);
+      color: #FFD400 !important;
       margin-bottom: 48px;
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .value-statement {
@@ -453,9 +460,11 @@
       font-size: clamp(18px, 2.2vw, 28px);
       font-weight: 700;
       line-height: 1.4;
-      color: var(--white);
+      color: #FCFCFC !important;
       margin-bottom: 24px;
       letter-spacing: -0.02em;
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .value-statement + .value-statement {
@@ -465,9 +474,11 @@
 
     .culture-intro {
       font-size: 13px;
-      color: var(--gray);
+      color: #C9C9C9 !important;
       line-height: 2;
       margin-bottom: 40px;
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .culture-list {
@@ -481,11 +492,13 @@
       padding: 20px 0;
       border-bottom: 1px solid rgba(201,201,201,0.1);
       font-size: 13px;
-      color: var(--gray);
+      color: #C9C9C9 !important;
       display: flex;
       gap: 20px;
       align-items: baseline;
       line-height: 1.7;
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     .culture-list li::before {
@@ -499,7 +512,7 @@
     .keywords {
       background: var(--black);
       border-top: 1px solid rgba(201,201,201,0.1);
-      padding: 80px 60px;
+      padding: 32px 60px;
       overflow: hidden;
     }
 
@@ -592,19 +605,27 @@
     .reveal-delay-4 { transition-delay: 0.4s; }
 
     /* ─── RESPONSIVE ─── */
+
+    /* 1440px以上：全コンテンツ1列 */
+    @media (min-width: 1440px) {
+      section { padding: 80px 80px; }
+      .what-grid { grid-template-columns: 1fr; gap: 0; }
+      .what-item { border-bottom: 1px solid rgba(201,201,201,0.1); padding: 60px 0; }
+      .what-item:last-child { border-bottom: none; }
+      .what-left h2 { font-size: clamp(32px, 3vw, 48px); }
+    }
+
     @media (max-width: 900px) {
       nav { padding: 24px 32px; }
       .nav-links { display: none; }
-      section { padding: 80px 32px; }
-      .hero { height: auto; min-height: 100vh; padding: 100px 32px 60px; align-items: flex-end; }
-      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
-      .hero-right { height: 60vw; max-height: 300px; }
+      section { padding: 48px 32px; }
+      .hero { height: 100vh; min-height: 0; padding: 0 32px; align-items: center; }
+      .hero-inner { grid-template-columns: 1fr; gap: 24px; padding-top: 64px; }
+      .hero-right { height: 45vw; max-height: 260px; }
       .what-grid { grid-template-columns: 1fr; gap: 48px; }
-      .value-culture { grid-template-columns: 1fr; }
-      .value-block { border-right: none; border-bottom: 1px solid rgba(201,201,201,0.1); }
-      .value-block, .culture-block { padding: 60px 32px; }
+
       footer { flex-direction: column; gap: 16px; padding: 40px 32px; }
-      .keywords { padding: 60px 32px; }
+      .keywords { padding: 28px 32px; }
     }
 
     /* ─── CUSTOM CURSOR ACCENT ─── */
@@ -689,8 +710,9 @@
 
   <!-- WHAT WE BUILD -->
   <section class="what" id="what">
+    <div class="section-inner">
     <div class="what-grid">
-      <div class="what-left reveal">
+      <div class="what-left">
         <div class="section-label">What We Dare to Build</div>
         <h2>
           社会課題と向き合い、<br>
@@ -704,21 +726,21 @@
         </p>
       </div>
       <div class="what-right">
-        <div class="what-item reveal reveal-delay-1">
+        <div class="what-item">
           <span class="what-num">01</span>
           <div>
             <h3>社会課題を、事業の問いに翻訳する</h3>
             <p>社会課題の背景や構造を深く理解し、誰のどんな行動を変えるのかという事業の問いに落とし込みます。</p>
           </div>
         </div>
-        <div class="what-item reveal reveal-delay-2">
+        <div class="what-item">
           <span class="what-num">02</span>
           <div>
             <h3>小さく試し、続く形をつくる</h3>
             <p>仮説検証、プロトタイピング、初期グロースを通じて、挑戦が続くかどうかを早い段階で見極めます。</p>
           </div>
         </div>
-        <div class="what-item reveal reveal-delay-3">
+        <div class="what-item">
           <span class="what-num">03</span>
           <div>
             <h3>挑戦が積み上がる仕組みを残す</h3>
@@ -727,17 +749,18 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- PURPOSE -->
   <section class="purpose" id="purpose">
     <div class="purpose-inner">
-      <div class="section-label reveal">Purpose</div>
-      <blockquote class="reveal">
+      <div class="section-label">Purpose</div>
+      <blockquote>
         私たちが挑む。<br>
         子どもたちが<em>夢を見る</em>ために。
       </blockquote>
-      <div class="purpose-body reveal">
+      <div class="purpose-body">
         <p>先進国の中で最も夢のない国と言われている日本。<br>
         それは<strong>大人の責任</strong>だと、私たちは思っています。</p>
         <p>大人が夢を語らず、挑戦しなければ、<br>
@@ -749,31 +772,35 @@
     </div>
   </section>
 
-  <!-- VALUE + CULTURE -->
-  <div class="value-culture" id="value">
-    <div class="value-block">
-      <div class="block-title">Value</div>
-      <div class="value-statement reveal">
+  <!-- VALUE -->
+  <section class="value-section" id="value">
+    <div class="value-inner">
+      <div class="section-label">Value</div>
+      <div class="value-statement">
         目の前の人の価値を<br>最大化する。
       </div>
-      <div class="value-statement reveal reveal-delay-2">
+      <div class="value-statement">
         ともに挑戦し、<br>変化のスピードを上げる。
       </div>
     </div>
-    <div class="culture-block" id="culture">
-      <div class="block-title">Culture</div>
-      <p class="culture-intro reveal">
+  </section>
+
+  <!-- CULTURE -->
+  <section class="culture-section" id="culture">
+    <div class="culture-inner">
+      <div class="section-label">Culture</div>
+      <p class="culture-intro">
         私たちは、スキルではなく、<br>
         日々の選択と行動の基準として、次の姿勢を大切にします。
       </p>
       <ul class="culture-list">
-        <li class="reveal reveal-delay-1">速く動き、常に学び続ける。</li>
-        <li class="reveal reveal-delay-2">感情ではなく、事実で語る。</li>
-        <li class="reveal reveal-delay-3">挑戦し、失敗から学ぶ。</li>
-        <li class="reveal reveal-delay-4">自分の役割に誇りを持ち、情熱を注ぐ。</li>
+        <li>速く動き、常に学び続ける。</li>
+        <li>感情ではなく、事実で語る。</li>
+        <li>挑戦し、失敗から学ぶ。</li>
+        <li>自分の役割に誇りを持ち、情熱を注ぐ。</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <!-- FOOTER -->
   <footer>
